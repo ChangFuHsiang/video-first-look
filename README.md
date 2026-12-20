@@ -30,6 +30,8 @@ pip install -r requirements.txt
 
 兩次只差隨機種子，參數不變。第 3 次還在跑。影片證據沒有帶來額外幫助，細節在 `runs/posthoc_checks.md`。
 
+不給影片時，推理幾乎不加分（第 1 次）：8B 是 0.0 分，2B 是 +0.8 分，都不顯著；有影片時分別是 +1.0 和 +6.7 分。細節在 `runs/analysis/gpu_extra.md`。
+
 ## 重要程式碼
 
 | 想看什麼 | 檔案 |
