@@ -1,0 +1,55 @@
+{
+  "run_name": "test_8b_nf4_seed2",
+  "root": "..",
+  "data_dir": "../data",
+  "out_dir": "../runs_new/test_8b_nf4_seed2",
+  "hf_home": "../hf_cache",
+  "seed": 2,
+  "benchmarks": {
+    "mmvu": {
+      "n_total": 400,
+      "n_dev": 100
+    },
+    "mvbench": {
+      "n_total": 400,
+      "n_dev": 100
+    }
+  },
+  "pilot": "test",
+  "model": "Qwen/Qwen3-VL-8B-Thinking",
+  "instruct_model": null,
+  "dtype": "bfloat16",
+  "attn_implementation": "sdpa",
+  "video": {
+    "nframes": 32,
+    "max_pixels": 200704
+  },
+  "generation": {
+    "max_new_tokens": 8192,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "probe": {
+    "suffix": "\n</think>\n\nAnswer:",
+    "suffix_in_think": "\n**Final Answer**\n\\boxed{",
+    "branches": [
+      "V",
+      "prior",
+      "blank0",
+      "noV_cot"
+    ],
+    "max_ckpts": 64,
+    "fixed_interval": 128,
+    "budgets": [
+      128,
+      256,
+      512,
+      1024,
+      2048,
+      4096
+    ]
+  },
+  "evidence_smoothing_eps": 0.01,
+  "quantization": "nf4"
+}

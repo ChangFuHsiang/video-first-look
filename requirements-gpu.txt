@@ -1,0 +1,7 @@
+torch==2.8.*
+transformers==4.57.1
+accelerate
+bitsandbytes
+av
+huggingface_hub
+matplotlib

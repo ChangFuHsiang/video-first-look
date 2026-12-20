@@ -1,0 +1,344 @@
+{
+  "frozen_at": "2026-12-12T12:59:47",
+  "model": "Qwen/Qwen3-VL-8B-Thinking",
+  "quantization": "nf4",
+  "generation": {
+    "max_new_tokens": 8192,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "video": {
+    "nframes": 32,
+    "max_pixels": 200704
+  },
+  "probe_suffix": "\n</think>\n\nAnswer:",
+  "evidence_smoothing_eps": 0.01,
+  "dev": {
+    "n": 200,
+    "n_missing": 0,
+    "ids_sha1": "66a17ea2202b20c51c2689bada193fda02c1b759",
+    "B0_acc": 0.715,
+    "B0_tokens": 595.7
+  },
+  "rules": {
+    "OP1_tol": 0.005,
+    "OP2_token_frac": 0.55
+  },
+  "ops": {
+    "B0_always_think": {
+      "OP1": {
+        "params": {},
+        "dev_acc": 0.715,
+        "dev_tokens": 595.7,
+        "dev_probes": 1.0
+      },
+      "op1_met": true,
+      "OP2": null
+    },
+    "B1_no_think": {
+      "OP1": {
+        "params": {},
+        "dev_acc": 0.705,
+        "dev_tokens": 0.0,
+        "dev_probes": 1.0
+      },
+      "op1_met": false,
+      "OP2": {
+        "params": {},
+        "dev_acc": 0.705,
+        "dev_tokens": 0.0,
+        "dev_probes": 1.0
+      }
+    },
+    "B3_budget": {
+      "OP1": {
+        "params": {
+          "B": 256
+        },
+        "dev_acc": 0.725,
+        "dev_tokens": 193.3,
+        "dev_probes": 1.0
+      },
+      "op1_met": true,
+      "OP2": {
+        "params": {
+          "B": 256
+        },
+        "dev_acc": 0.725,
+        "dev_tokens": 193.3,
+        "dev_probes": 1.0
+      }
+    },
+    "B4_s2f": {
+      "OP1": {
+        "params": {
+          "k_w": 1
+        },
+        "dev_acc": 0.715,
+        "dev_tokens": 145.7,
+        "dev_probes": 1.0
+      },
+      "op1_met": true,
+      "OP2": {
+        "params": {
+          "k_w": 1
+        },
+        "dev_acc": 0.715,
+        "dev_tokens": 145.7,
+        "dev_probes": 1.0
+      }
+    },
+    "B5_deer": {
+      "OP1": {
+        "params": {
+          "lam": 0.9
+        },
+        "dev_acc": 0.715,
+        "dev_tokens": 258.6,
+        "dev_probes": 1.75
+      },
+      "op1_met": true,
+      "OP2": {
+        "params": {
+          "lam": 0.97
+        },
+        "dev_acc": 0.72,
+        "dev_tokens": 323.7,
+        "dev_probes": 2.05
+      }
+    },
+    "B6_relay1": {
+      "OP1": {
+        "params": {
+          "tau": 0.9
+        },
+        "dev_acc": 0.725,
+        "dev_tokens": 269.6,
+        "dev_probes": 2.21
+      },
+      "op1_met": true,
+      "OP2": {
+        "params": {
+          "tau": 0.9
+        },
+        "dev_acc": 0.725,
+        "dev_tokens": 269.6,
+        "dev_probes": 2.21
+      }
+    },
+    "B7_va_gate": {
+      "OP1": {
+        "params": {
+          "tau": 0.8
+        },
+        "dev_acc": 0.71,
+        "dev_tokens": 257.8,
+        "dev_probes": 1.26
+      },
+      "op1_met": true,
+      "OP2": {
+        "params": {
+          "tau": 0.8
+        },
+        "dev_acc": 0.71,
+        "dev_tokens": 257.8,
+        "dev_probes": 1.26
+      }
+    },
+    "B8_hybrid": {
+      "OP1": {
+        "params": {
+          "tau": 0.95,
+          "lam": 0.85
+        },
+        "dev_acc": 0.71,
+        "dev_tokens": 156.1,
+        "dev_probes": 2.04
+      },
+      "op1_met": true,
+      "OP2": {
+        "params": {
+          "tau": 0.95,
+          "lam": 0.97
+        },
+        "dev_acc": 0.72,
+        "dev_tokens": 205.7,
+        "dev_probes": 2.39
+      }
+    },
+    "EGEE": {
+      "OP1": {
+        "params": {
+          "lam0": 0.9,
+          "lam": 0.85,
+          "lam_r": 0.6,
+          "k": 1,
+          "gamma0": 0.0,
+          "eta": 2.0,
+          "scheme": "para"
+        },
+        "dev_acc": 0.725,
+        "dev_tokens": 127.6,
+        "dev_probes": 2.55
+      },
+      "op1_met": true,
+      "OP2": {
+        "params": {
+          "lam0": 0.95,
+          "lam": 0.85,
+          "lam_r": 0.6,
+          "k": 1,
+          "gamma0": 0.0,
+          "eta": 2.0,
+          "scheme": "para"
+        },
+        "dev_acc": 0.73,
+        "dev_tokens": 141.6,
+        "dev_probes": 2.68
+      }
+    },
+    "EGEE_zero_tune": {
+      "OP1": {
+        "params": {
+          "lam0": 0.97,
+          "lam": 0.85,
+          "lam_r": 0.8,
+          "k": 2,
+          "gamma0": 0.0,
+          "eta": 1.0
+        },
+        "dev_acc": 0.71,
+        "dev_tokens": 200.9,
+        "dev_probes": 2.71
+      },
+      "op1_met": true,
+      "OP2": {
+        "params": {
+          "lam0": 0.97,
+          "lam": 0.97,
+          "lam_r": 0.8,
+          "k": 2,
+          "gamma0": 0.0,
+          "eta": 1.0
+        },
+        "dev_acc": 0.72,
+        "dev_tokens": 226.9,
+        "dev_probes": 3.15
+      }
+    },
+    "A3_no_evidence_check": {
+      "OP1": {
+        "params": {
+          "lam0": 1.01,
+          "lam": 0.9,
+          "lam_r": 0.8,
+          "k": 2,
+          "gamma0": 0.0,
+          "eta": 1.0,
+          "use_d2_check": false,
+          "use_d3": false
+        },
+        "dev_acc": 0.715,
+        "dev_tokens": 283.9,
+        "dev_probes": 3.41
+      },
+      "op1_met": true,
+      "OP2": {
+        "params": {
+          "lam0": 1.01,
+          "lam": 0.97,
+          "lam_r": 0.8,
+          "k": 2,
+          "gamma0": 0.0,
+          "eta": 1.0,
+          "use_d2_check": false,
+          "use_d3": false
+        },
+        "dev_acc": 0.72,
+        "dev_tokens": 305.2,
+        "dev_probes": 3.75
+      }
+    },
+    "A5_conf_revert": {
+      "OP1": {
+        "params": {
+          "lam0": 1.01,
+          "lam": 0.9,
+          "lam_r": 0.8,
+          "k": 2,
+          "gamma0": 0.0,
+          "eta": 1.0
+        },
+        "dev_acc": 0.71,
+        "dev_tokens": 285.8,
+        "dev_probes": 3.43
+      },
+      "op1_met": true,
+      "OP2": {
+        "params": {
+          "lam0": 1.01,
+          "lam": 0.97,
+          "lam_r": 0.8,
+          "k": 2,
+          "gamma0": 0.0,
+          "eta": 1.0
+        },
+        "dev_acc": 0.715,
+        "dev_tokens": 306.3,
+        "dev_probes": 3.77
+      }
+    },
+    "A6_blank_prior": {
+      "OP1": {
+        "params": {
+          "lam0": 0.97,
+          "lam": 0.9,
+          "lam_r": 0.8,
+          "k": 2,
+          "gamma0": 0.0,
+          "eta": 1.0,
+          "E_key": "E_B"
+        },
+        "dev_acc": 0.71,
+        "dev_tokens": 197.6,
+        "dev_probes": 2.82
+      },
+      "op1_met": true,
+      "OP2": {
+        "params": {
+          "lam0": 0.97,
+          "lam": 0.97,
+          "lam_r": 0.8,
+          "k": 2,
+          "gamma0": 0.0,
+          "eta": 1.0,
+          "E_key": "E_B"
+        },
+        "dev_acc": 0.715,
+        "dev_tokens": 215.6,
+        "dev_probes": 3.1
+      }
+    }
+  },
+  "oracles_dev_reference": {
+    "O_exit": {
+      "params": {},
+      "dev_acc": 0.715,
+      "dev_tokens": 159.8,
+      "dev_probes": 0.0
+    },
+    "O_correct": {
+      "params": {},
+      "dev_acc": 0.83,
+      "dev_tokens": 217.0,
+      "dev_probes": 0.0
+    },
+    "O_revert": {
+      "params": {},
+      "dev_acc": 0.785,
+      "dev_tokens": 595.7,
+      "dev_probes": 0.0
+    }
+  }
+}

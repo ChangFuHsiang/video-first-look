@@ -1,0 +1,54 @@
+{
+  "run_name": "pilot_2b",
+  "root": "..",
+  "data_dir": "../data",
+  "out_dir": "../runs_new/pilot_2b",
+  "hf_home": "../hf_cache",
+  "seed": 0,
+  "benchmarks": {
+    "mmvu": {
+      "n_total": 400,
+      "n_dev": 100
+    },
+    "mvbench": {
+      "n_total": 400,
+      "n_dev": 100
+    }
+  },
+  "pilot": "dev",
+  "model": "Qwen/Qwen3-VL-2B-Thinking",
+  "instruct_model": "Qwen/Qwen3-VL-2B-Instruct",
+  "dtype": "bfloat16",
+  "attn_implementation": "sdpa",
+  "video": {
+    "nframes": 32,
+    "max_pixels": 200704
+  },
+  "generation": {
+    "max_new_tokens": 8192,
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20
+  },
+  "probe": {
+    "suffix": "\n</think>\n\nAnswer:",
+    "suffix_in_think": "\n**Final Answer**\n\\boxed{",
+    "branches": [
+      "V",
+      "prior",
+      "blank0",
+      "noV_cot"
+    ],
+    "max_ckpts": 64,
+    "fixed_interval": 128,
+    "budgets": [
+      128,
+      256,
+      512,
+      1024,
+      2048,
+      4096
+    ]
+  },
+  "evidence_smoothing_eps": 0.01
+}
